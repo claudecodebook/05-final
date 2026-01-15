@@ -1,0 +1,51 @@
+# FASE 05: Configuración de Reglas de Negocio
+#
+# ✅ VENTAJAS:
+# - Reglas centralizadas y fáciles de modificar
+# - Sin necesidad de cambiar código para ajustar valores
+# - Diferentes configuraciones por entorno (dev/prod/test)
+# - Documentación clara de todas las reglas
+
+parameters:
+    # ========================================================================
+    # IMPUESTOS
+    # ========================================================================
+    business_rules.tax.rate: 0.21  # 21% IVA
+
+    # ========================================================================
+    # COSTOS DE ENVÍO
+    # ========================================================================
+
+    # España
+    business_rules.shipping.spain.standard: 5.00
+    business_rules.shipping.spain.express: 15.00
+
+    # Europa (FR, PT, IT, DE, BE, NL)
+    business_rules.shipping.europe.standard: 10.00
+    business_rules.shipping.europe.express: 25.00
+    business_rules.shipping.europe.countries:
+        - 'FR'
+        - 'PT'
+        - 'IT'
+        - 'DE'
+        - 'BE'
+        - 'NL'
+
+    # Internacional (resto del mundo)
+    business_rules.shipping.international.standard: 25.00
+    business_rules.shipping.international.express: 50.00
+
+    # ========================================================================
+    # DESCUENTOS
+    # ========================================================================
+
+    # Descuento por volumen
+    business_rules.discount.volume.threshold: 10    # Más de 10 items
+    business_rules.discount.volume.rate: 0.10       # 10% de descuento
+
+    # ========================================================================
+    # STOCK
+    # ========================================================================
+
+    # Umbral de stock bajo para alertas
+    business_rules.stock.low_threshold: 10
